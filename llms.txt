@@ -1,0 +1,5 @@
+# Şehir Ajandası: Ay Boşlukta
+
+> Şehre göre Ay boşlukta saatlerini yayımlayan ve Şehir Ajandası uygulamasını tanıtan Türkçe site.
+
+- [Bu hafta Ay boşlukta saatleri](https://timurmd.github.io/ay-bosluk-saatleri/): İstanbul, Ankara, İzmir ve Bursa için başlangıç ve bitiş saatleri ile Ay'ın girdiği burç. Saatler Türkiye saatidir (UTC+3).

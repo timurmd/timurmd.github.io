@@ -1,0 +1,52 @@
+name: Haftalık Ay boşlukta saatleri
+
+on:
+  schedule:
+    - cron: "5 21 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: haftalik-ay-boslukta
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Haftalık veriyi seç
+        id: generate
+        env:
+          AY_BOSLUK_VERI: ${{ secrets.AY_BOSLUK_VERI }}
+        run: |
+          status=0
+          python tools/haftalik.py || status=$?
+          case "$status" in
+            0) echo "low_coverage=false" >> "$GITHUB_OUTPUT" ;;
+            2) echo "low_coverage=true" >> "$GITHUB_OUTPUT" ;;
+            *) exit "$status" ;;
+          esac
+      - name: Veri değiştiyse yayımla
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- ay-bosluk-saatleri/data.json
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Haftalık Ay boşlukta saatlerini güncelle'
+            git push origin "HEAD:$GITHUB_REF"
+          fi
+          # Also retry the request if a previous push succeeded but the API call failed.
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      - name: Veri azaldıysa çalışmayı hatalı işaretle
+        if: steps.generate.outputs.low_coverage == 'true'
+        run: |
+          echo "::error::21 günden az veri kaldı. AY_BOSLUK_VERI güncellenmeli."
+          exit 1

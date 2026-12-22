@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bu Hafta Ay Boşlukta Saatleri: İstanbul, Ankara, İzmir, Bursa</title>
+  <meta name="description" content="Bu haftanın Ay boşlukta saatleri, şehrine göre dakikasıyla. İstanbul, Ankara, İzmir ve Bursa için başlangıç, bitiş ve Ay'ın gireceği burç.">
+  <link rel="canonical" href="https://timurmd.github.io/ay-bosluk-saatleri/">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #182033;
+      --paper: #f7f4ee;
+      --muted: #554f5e;
+      --line: #e1d9cc;
+      --gold: #81501e;
+      --night: #1b2339;
+      --white: #fffdf9;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.6 system-ui, sans-serif; }
+    a { color: var(--gold); text-underline-offset: .2em; }
+    :focus-visible { outline: 3px solid #8d4c17; outline-offset: 3px; }
+    .wrap { width: min(100% - 2rem, 48rem); margin-inline: auto; }
+    header { background: var(--night); color: var(--white); padding: 2rem 0 3.5rem; }
+    header a { color: #f5d6a2; }
+    header a:focus-visible { outline-color: #f5d6a2; }
+    h1, h2 { font-family: Georgia, serif; line-height: 1.12; text-wrap: balance; }
+    h1 { font-size: clamp(2.1rem, 7vw, 4rem); margin: 1.4rem 0 .65rem; }
+    h2 { font-size: clamp(1.45rem, 4vw, 2rem); margin: 0 0 .7rem; }
+    header p { color: #ede8df; max-width: 60ch; margin: 0; }
+    .calendar { margin-top: -1.6rem; background: var(--white); border: 1px solid var(--line); border-radius: 1rem; padding: clamp(.8rem, 3.5vw, 1.5rem); }
+    .filters { max-width: 16rem; }
+    tr.ongoing { background: #e8efda; }
+    .ongoing-label { display: block; color: #354a23; font-size: .78rem; font-weight: 700; }
+    label { display: block; font-weight: 650; }
+    select { width: 100%; margin-top: .3rem; min-height: 2.8rem; border: 1px solid #aca192; border-radius: .45rem; color: var(--ink); background: var(--white); padding: .35rem .55rem; font: inherit; }
+    table { width: 100%; border-collapse: collapse; margin-top: .9rem; font-variant-numeric: tabular-nums; }
+    caption { text-align: left; color: var(--muted); padding: .5rem 0; }
+    th, td { padding: .6rem clamp(.25rem, 1.4vw, .65rem); text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+    th { background: #f1eade; font-size: .88rem; }
+    time { white-space: normal; }
+    .note { font-size: .93rem; color: var(--muted); margin: 1rem 0 .2rem; }
+    .app, .faq { margin-top: 2rem; }
+    .app { border: 1px solid var(--line); border-radius: 1rem; padding: clamp(1rem, 3vw, 1.5rem); background: #f1eade; }
+    .links { display: flex; flex-wrap: wrap; gap: .6rem; }
+    .links a { display: inline-block; padding: .55rem .9rem; border-radius: .45rem; background: var(--night); color: var(--white); font-weight: 650; }
+    .app p { margin: .8rem 0 0; }
+    .faq h3 { font-size: 1.05rem; margin: 0 0 .25rem; }
+    .faq article { border-bottom: 1px solid var(--line); padding: .8rem 0; }
+    .faq article p { margin: 0; }
+    footer { padding: 1.4rem 0 2rem; color: var(--muted); font-size: .9rem; }
+    @media (max-width: 420px) {
+      .wrap { width: calc(100% - 1.2rem); }
+      th, td { font-size: .85rem; }
+      time span { display: block; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Şehir Ajandası: Ay Boşlukta",
+    "operatingSystem": ["iOS", "Android"],
+    "applicationCategory": "LifestyleApplication",
+    "installUrl": [
+      "https://apps.apple.com/tr/app/city-agenda-dr-timur-labs/id6818844237",
+      "https://play.google.com/store/apps/details?id=com.drtimurlabs.ayboslukta"
+    ]
+  }
+  </script>
+  <script type="application/ld+json" id="faq-schema">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Ay boşlukta ne demek?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ay, bir burçtaki son ana açısını (kavuşum, altmışlık, kare, üçgen, karşıt) yaptıktan sonra bir sonraki burca geçene kadar \"boşlukta\" sayılır. Dönem, Ay yeni burca girdiğinde biter."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ay boşluktayken ne yapılmaz?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Astroloji geleneğinde bu saatlerde yeni bir işe başlamak, imza atmak ya da önemli bir karar vermek için beklemek önerilir. Rutin işler, dinlenme ve yarım kalanları bitirmek için uygun görülür."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ay boşlukta ne kadar sürer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Birkaç dakikadan iki güne yakın sürelere kadar değişir."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bu saatler neden başka sitelerden farklı?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Birçok tablo Ay'ın konumunu Dünya'nın merkezinden hesaplar. Buradaki saatler Ay'ın senin şehrinden göründüğü konuma göre hesaplanıyor. Ay Dünya'ya yakın olduğu için bu fark bazı günlerde yarım saati, hatta bir saati geçebiliyor."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Saatler neden şehre göre değişiyor?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Aynı sebeple: Ay'ın şehirden görünen konumu şehirden şehre biraz değiştiği için başlangıç ve bitiş 10 dakikaya kadar kayabiliyor."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Saatler hangi saat diliminde?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tüm saatler Türkiye saatidir (UTC+3)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Benim şehrim listede yok, ne yapayım?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Şehir Ajandası: Ay Boşlukta uygulamasında diğer iller de var. Şehrini seç, saatler takviminde görünsün."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a href="/">Şehir Ajandası</a>
+      <h1>Bu hafta Ay boşlukta saatleri</h1>
+      <p>Önümüzdeki 7 günde Ay'ın boşlukta olduğu saatler burada. Şehrini seç; her dönemin başladığı ve bittiği saati, Ay'ın hangi burca geçtiğini dakikasıyla gör. Saatler Türkiye saatine göredir.</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="calendar" aria-label="Haftalık Ay boşlukta takvimi">
+      <div class="filters">
+        <label>Şehir
+          <select id="city">
+            <option value="Istanbul">İstanbul</option><option>Ankara</option><option value="Izmir">İzmir</option><option>Bursa</option>
+          </select>
+        </label>
+      </div>
+      <p id="status" role="status">Saatler yükleniyor…</p>
+      <table hidden>
+        <caption id="period-count" aria-live="polite"></caption>
+        <thead><tr><th scope="col">Başlangıç</th><th scope="col">Bitiş</th><th scope="col">Ay'ın girdiği burç</th></tr></thead>
+        <tbody id="periods"></tbody>
+      </table>
+      <noscript>Şehre göre saatleri görmek için JavaScript’i aç.</noscript>
+      <p class="note" id="updated" hidden></p>
+      <p class="note">Daha ileri tarihler, diğer iller ve dönem başladığında gelen bildirim için Şehir Ajandası: Ay Boşlukta uygulamasına bak.</p>
+    </section>
+    <section class="app" aria-labelledby="app-title">
+      <h2 id="app-title">Şehir Ajandası: Ay Boşlukta</h2>
+      <div class="links">
+        <a href="https://apps.apple.com/tr/app/city-agenda-dr-timur-labs/id6818844237">App Store</a>
+        <a href="https://play.google.com/store/apps/details?id=com.drtimurlabs.ayboslukta">Google Play</a>
+      </div>
+      <p>Bugün kartında Ay'ın şu an boşlukta olup olmadığını gör, dönemler için alarm kur.</p>
+    </section>
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Sık sorulan sorular</h2>
+      <article>
+        <h3>Ay boşlukta ne demek?</h3>
+        <p>Ay, bir burçtaki son ana açısını (kavuşum, altmışlık, kare, üçgen, karşıt) yaptıktan sonra bir sonraki burca geçene kadar "boşlukta" sayılır. Dönem, Ay yeni burca girdiğinde biter.</p>
+      </article>
+      <article>
+        <h3>Ay boşluktayken ne yapılmaz?</h3>
+        <p>Astroloji geleneğinde bu saatlerde yeni bir işe başlamak, imza atmak ya da önemli bir karar vermek için beklemek önerilir. Rutin işler, dinlenme ve yarım kalanları bitirmek için uygun görülür.</p>
+      </article>
+      <article>
+        <h3>Ay boşlukta ne kadar sürer?</h3>
+        <p>Birkaç dakikadan iki güne yakın sürelere kadar değişir.</p>
+      </article>
+      <article>
+        <h3>Bu saatler neden başka sitelerden farklı?</h3>
+        <p>Birçok tablo Ay'ın konumunu Dünya'nın merkezinden hesaplar. Buradaki saatler Ay'ın senin şehrinden göründüğü konuma göre hesaplanıyor. Ay Dünya'ya yakın olduğu için bu fark bazı günlerde yarım saati, hatta bir saati geçebiliyor.</p>
+      </article>
+      <article>
+        <h3>Saatler neden şehre göre değişiyor?</h3>
+        <p>Aynı sebeple: Ay'ın şehirden görünen konumu şehirden şehre biraz değiştiği için başlangıç ve bitiş 10 dakikaya kadar kayabiliyor.</p>
+      </article>
+      <article>
+        <h3>Saatler hangi saat diliminde?</h3>
+        <p>Tüm saatler Türkiye saatidir (UTC+3).</p>
+      </article>
+      <article>
+        <h3>Benim şehrim listede yok, ne yapayım?</h3>
+        <p>Şehir Ajandası: Ay Boşlukta uygulamasında diğer iller de var. Şehrini seç, saatler takviminde görünsün.</p>
+      </article>
+    </section>
+  </main>
+  <footer class="wrap">Saatler astrolojik bir takvimdir; bilimsel bir öngörü değildir.</footer>
+  <script>
+    const city = document.querySelector('#city');
+    const table = document.querySelector('table');
+    const rows = document.querySelector('#periods');
+    const status = document.querySelector('#status');
+    const updated = document.querySelector('#updated');
+    const caption = document.querySelector('#period-count');
+    const months = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+    const dayMs = 86_400_000;
+    const turkeyDate = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit'
+    });
+    const pending = 'Saatler yakında güncellenecek';
+    let data;
+
+    function label(stamp) {
+      return Number(stamp.slice(8, 10)) + ' ' + months[Number(stamp.slice(5, 7)) - 1];
+    }
+
+    function dateCell(row, stamp) {
+      const time = document.createElement('time');
+      time.dateTime = stamp;
+      time.append(label(stamp) + ', ');
+      const clock = document.createElement('span');
+      clock.textContent = stamp.slice(11, 16).replace(':', '.');
+      time.append(clock);
+      row.insertCell().append(time);
+    }
+
+    function render() {
+      if (!data) return;
+      const now = new Date();
+      const parts = Object.fromEntries(turkeyDate.formatToParts(now).map(({type, value}) => [type, value]));
+      const today = [parts.year, parts.month, parts.day].join('-');
+      const startOfDay = Date.parse(today + 'T00:00:00+03:00');
+      const windowEnd = Date.parse(data.window_end + 'T00:00:00+03:00');
+      const limit = Math.min(startOfDay + 7 * dayMs, windowEnd);
+      const covered = today >= data.updated && startOfDay < windowEnd;
+      const periods = covered ? data.cities[city.value].filter(([start, end]) =>
+        Date.parse(start) < limit && Date.parse(end) > startOfDay
+      ) : [];
+
+      rows.replaceChildren();
+      table.hidden = !periods.length;
+      status.hidden = !!periods.length;
+      status.textContent = covered ? 'Bu aralıkta gösterilecek dönem yok.' : pending;
+      caption.textContent = city.selectedOptions[0].text + ' · ' + periods.length + ' dönem';
+      for (const [start, end, sign] of periods) {
+        const row = rows.insertRow();
+        dateCell(row, start);
+        dateCell(row, end);
+        const signCell = row.insertCell();
+        signCell.textContent = sign;
+        if (Date.parse(start) <= now.getTime() && now.getTime() < Date.parse(end)) {
+          row.classList.add('ongoing');
+          const indicator = document.createElement('span');
+          indicator.className = 'ongoing-label';
+          indicator.textContent = 'Şu an sürüyor';
+          signCell.append(indicator);
+        }
+      }
+    }
+
+    city.addEventListener('change', render);
+    fetch('data.json', {cache: 'no-cache'}).then(response => {
+      if (!response.ok) throw new Error('Data unavailable');
+      return response.json();
+    }).then(calendar => {
+      data = calendar;
+      updated.textContent = 'Son güncelleme: ' + label(data.updated) + ' ' + data.updated.slice(0, 4);
+      updated.hidden = false;
+      render();
+      setInterval(render, 60_000);
+    }).catch(() => {
+      data = undefined;
+      table.hidden = true;
+      status.hidden = false;
+      status.textContent = pending;
+    });
+  </script>
+</body>
+</html>
