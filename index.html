@@ -5,11 +5,94 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Şehir Ajandası: Ay Boşlukta</title>
 <meta name="description" content="Şehrine göre Ay boşlukta saatleri, takvim, notlar ve ileri tarihli alarm.">
-<style>body{font-family:-apple-system,system-ui,sans-serif;max-width:640px;margin:4rem auto;padding:0 1rem;line-height:1.6;color:#222}</style>
+<meta name="theme-color" content="#060a1b">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/img/ikon-48.png">
+<link rel="apple-touch-icon" href="/assets/img/ikon-180.png">
+<link rel="preload" href="/assets/fonts/LibreBaskerville.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
 </head>
-<body>
-<h1>Şehir Ajandası: Ay Boşlukta</h1>
-<p>Şehrine göre Ay boşlukta saatleri, takvim, notlar ve ileri tarihli alarm. App Store ve Google Play'de.</p>
-<p><a href="/ay-bosluk-saatleri/">Bu hafta Ay boşlukta saatleri</a></p>
+<body class="home">
+<header>
+  <div class="top">
+    <span class="brand">Şehir Ajandası</span>
+    <div>
+      <h1><span>Şehir Ajandası:</span> <span class="altin">Ay Boşlukta</span></h1>
+      <p>Ay'ın ne zaman boşlukta olduğunu şehrine göre, dakikasıyla gör. Planlarını, notlarını ve alarmlarını da aynı takvimde tut.</p>
+      <div class="links">
+        <a href="https://apps.apple.com/tr/app/city-agenda-dr-timur-labs/id6818844237">App Store</a>
+        <a href="https://play.google.com/store/apps/details?id=com.drtimurlabs.ayboslukta">Google Play</a>
+      </div>
+    </div>
+  </div>
+  <img class="kapak" src="/assets/img/galata.webp" width="941" height="1440" alt="" fetchpriority="high">
+</header>
+<main>
+  <section class="hafta" aria-labelledby="hafta-baslik">
+    <div>
+      <h2 id="hafta-baslik">Bu hafta Ay boşlukta saatleri</h2>
+      <p>İstanbul, Ankara, İzmir ve Bursa için önümüzdeki 7 günün başlangıç ve bitiş saatleri.</p>
+      <a href="/ay-bosluk-saatleri/">Bu haftanın saatlerini gör</a>
+    </div>
+    <div class="donem" id="donem" hidden>
+      <p></p>
+      <dl>
+        <div><dt>Başlangıç</dt><dd></dd></div>
+        <div><dt>Bitiş</dt><dd></dd></div>
+      </dl>
+    </div>
+  </section>
+  <section class="ozellikler" aria-labelledby="ozellik-baslik">
+    <h2 id="ozellik-baslik">Uygulamada neler var?</h2>
+    <ul>
+      <li>
+        <img src="/assets/img/saatler.webp" width="660" height="900" loading="lazy" alt="Ana ekran widget'ları: Bursa için sıradaki Ay boşlukta dönemi 02:57 ile 03:45 arasında.">
+        <div><h3>Şehrine göre Ay boşlukta saatleri</h3><p>Türkiye'nin 81 ili arasından şehrini seç. Başlangıç ve bitiş saatini uygulamada ve ana ekran widget'ında gör.</p></div>
+      </li>
+      <li>
+        <img src="/assets/img/takvim.webp" width="660" height="900" loading="lazy" alt="Kişisel takvim ekranı: Ekim 2026, kişisel kayıtlar noktayla işaretli.">
+        <div><h3>Takvim ve notlar</h3><p>Notlarını, etkinliklerini ve toplantılarını istediğin güne ekle. Başlık ve notlarda arama yap.</p></div>
+      </li>
+      <li>
+        <img src="/assets/img/alarm.webp" width="660" height="900" loading="lazy" alt="Alarmlarım ekranı: ileri tarihlere kurulmuş iki alarm.">
+        <div><h3>İleri tarihli alarm</h3><p>Yarına, haftaya ya da aylar sonrasına alarm kur. Tarihi ve saati sen belirle, istersen yinele.</p></div>
+      </li>
+      <li>
+        <img src="/assets/img/bugun.webp" width="660" height="900" loading="lazy" alt="Bugün kartı: Ay şu anda boşlukta, İstanbul, başlangıç, bitiş ve süre.">
+        <div><h3>Bugün kartı</h3><p>Ay şu an boşlukta mı, ne zaman bitiyor? Takvimin hemen altında tek bakışta gör.</p></div>
+      </li>
+    </ul>
+    <p class="not">Kişisel takvim, notlar ve alarmlar ücretsizdir. Ay boşlukta saatleri bugün dâhil 7 gün ücretsiz, daha ileri tarihler Pro ile açılır. iPhone'da alarm için iOS 26 veya üzeri gerekir.</p>
+  </section>
+  <section class="indir" aria-labelledby="indir-baslik">
+    <h2 id="indir-baslik">Önce uygulamaya bak.</h2>
+    <p>Şehrini seç, saatler takviminde görünsün.</p>
+    <div class="links">
+      <a href="https://apps.apple.com/tr/app/city-agenda-dr-timur-labs/id6818844237">App Store</a>
+      <a href="https://play.google.com/store/apps/details?id=com.drtimurlabs.ayboslukta">Google Play</a>
+    </div>
+  </section>
+</main>
+<footer>
+  <span>Saatler astrolojik bir takvimdir; bilimsel bir öngörü değildir.</span>
+  <a href="https://sites.google.com/view/drtimurlabs-sehirajandasi/gizlilik-privacy">Gizlilik</a>
+  <a href="https://sites.google.com/view/drtimurlabs-sehirajandasi/destek-support">Destek</a>
+</footer>
+<script>
+  // Haftalık sayfanın verisinden İstanbul'un süren ya da sıradaki dönemi. Veri eskiyse bölüm gizli kalır.
+  fetch('/ay-bosluk-saatleri/data.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : Promise.reject()).then(data => {
+    const now = Date.now();
+    const next = data.cities.Istanbul.find(([, end]) => Date.parse(end) > now);
+    if (!next) return;
+    const months = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+    const box = document.querySelector('#donem');
+    box.querySelector('p').textContent = Date.parse(next[0]) <= now ? 'İstanbul’da Ay şu an boşlukta' : 'İstanbul’da sıradaki dönem';
+    box.querySelectorAll('dd').forEach((cell, i) => {
+      const time = document.createElement('b');
+      time.textContent = next[i].slice(11, 16).replace(':', '.');
+      cell.append(time, Number(next[i].slice(8, 10)) + ' ' + months[Number(next[i].slice(5, 7)) - 1]);
+    });
+    box.hidden = false;
+  }).catch(() => {});
+</script>
 </body>
 </html>

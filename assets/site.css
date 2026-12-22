@@ -1,0 +1,197 @@
+/* Şehir Ajandası: Ay Boşlukta. İki sayfanın ortak stili.
+   Renkler: videolardaki krem ve altın, ikondaki lacivert, uygulamadaki kâğıt ve şeftali tonları. */
+@font-face {
+  font-family: "Libre Baskerville";
+  src: url("fonts/LibreBaskerville.ttf") format("truetype");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+  --night: #0f1933;
+  --deep: #060a1b;
+  --cream: #fffaeb;
+  --mist: #c9d2e8;
+  --amber: #ffcd82;
+  --gold: linear-gradient(#ffeeaf, #f0a537);
+
+  --bg: #f4efe6;
+  --card: #fff6ec;
+  --band: #ffe9d2;
+  --ink: #111b38;
+  --soft: #4f566b;
+  --line: #e3d5c1;
+  --accent: #7a4b0c;
+  --live: #e3edcf;
+  --live-ink: #34491d;
+
+  --serif: "Libre Baskerville", Baskerville, Georgia, serif;
+  --sans: -apple-system, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  --side: max(1rem, (100% - 70rem) / 2);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1228;
+    --card: #15203f;
+    --band: #1a2750;
+    --ink: #fffaeb;
+    --soft: #b9c3dc;
+    --line: #2c3a63;
+    --accent: #ffcd82;
+    --live: #263b26;
+    --live-ink: #cfe6ae;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 1.0625rem/1.6 var(--sans); overflow-x: clip; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--accent); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: .2rem; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 700; line-height: 1.22; text-wrap: balance; margin: 0; }
+h2 { font-size: clamp(1.5rem, 1.2rem + 1.5vw, 2.25rem); }
+p { margin: 0; text-wrap: pretty; }
+
+/* Üst bölüm her iki temada da gecedir. */
+header { position: relative; overflow: hidden; background: var(--deep); color: var(--cream); }
+header :focus-visible { outline-color: var(--amber); }
+header a[href="/"], .brand {
+  display: inline-flex; align-items: center; gap: .65rem; min-height: 2.75rem;
+  color: var(--cream); font: 700 1rem/1.2 var(--serif); text-decoration: none;
+}
+header a[href="/"]::before, .brand::before {
+  content: ""; width: 2.25rem; height: 2.25rem; border-radius: .55rem;
+  background: url("img/ikon-180.png") center / cover; box-shadow: 0 0 0 1px #ffcd8259;
+}
+header h1 { font-size: clamp(1.85rem, 1.1rem + 3.5vw, 3.5rem); line-height: 1.14; }
+header p { color: var(--mist); }
+
+/* Mağaza rozetleri: metin bağlantıda durur, üstünde resmî rozet görünür. */
+.links { --h: min(3rem, (100vw - 2rem - .6rem) / 7.2); display: flex; flex-wrap: wrap; gap: .6rem; }
+.links a { display: block; height: var(--h); overflow: hidden; white-space: nowrap; text-indent: 110%; border-radius: calc(var(--h) * .16); background-repeat: no-repeat; }
+.links a[href*="apple.com"] { width: calc(var(--h) * 3.782); background-image: url("img/appstore.svg"); background-size: 100% 100%; }
+/* Google'ın görselindeki alt ve üst boşluk kırpılır (646×250 içinde 646×192). */
+.links a[href*="google.com"] { width: calc(var(--h) * 3.365); background-image: url("img/googleplay.png"); background-size: 100% auto; background-position: center; }
+
+footer { color: var(--soft); font-size: .9375rem; }
+
+/* ---------- Ana sayfa ---------- */
+.home header { display: grid; }
+.home .top { position: relative; z-index: 1; padding: 1rem var(--side) 0; }
+.home h1 { margin-top: 1.5rem; }
+.home h1 span { display: block; }
+.home h1 .altin { background: var(--gold); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .12em; }
+.home .top p { max-width: 34rem; margin: .9rem 0 1.4rem; font-size: 1.125rem; }
+.home .kapak {
+  width: 100%; max-height: 36rem; margin-top: -1.25rem; aspect-ratio: 941 / 1180; object-fit: cover; object-position: 50% 0;
+  -webkit-mask-image: linear-gradient(transparent, #000 9%); mask-image: linear-gradient(transparent, #000 9%);
+}
+
+.hafta { display: grid; gap: 1.25rem; padding: 2.25rem var(--side); background: var(--band); }
+.hafta p { margin-top: .5rem; color: var(--soft); max-width: 36rem; }
+.hafta a { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: .6rem; font-weight: 650; }
+.donem { font-family: var(--serif); }
+.donem p { margin: 0; font-size: 1rem; }
+.donem dl { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 0 clamp(1.5rem, 7vw, 3rem); margin: .4rem 0 0; }
+.donem div { display: grid; }
+.donem dt { font: .9375rem/1.5 var(--sans); color: var(--soft); }
+.donem dd { margin: 0; line-height: 1.3; }
+.donem b { display: block; font-size: clamp(2rem, 1.3rem + 3.4vw, 3.25rem); line-height: 1.2; }
+
+.ozellikler { padding: 3rem var(--side); }
+.ozellikler ul { display: grid; gap: 2.75rem; list-style: none; margin: 1.75rem 0 0; padding: 0; }
+.ozellikler li { display: grid; gap: 1.1rem; align-content: start; }
+.ozellikler h3 { font-size: 1.1875rem; line-height: 1.35; }
+.ozellikler p { margin-top: .4rem; color: var(--soft); }
+.ozellikler img { width: 100%; max-width: 24rem; border-radius: 1.25rem; border: 1px solid var(--line); }
+.ozellikler .not { margin-top: 2.5rem; font-size: .9375rem; max-width: 44rem; }
+
+.indir { background: var(--night) url("img/hilal.webp") right -5rem bottom -5.5rem / 15rem no-repeat; color: var(--cream); padding: 3rem var(--side) 9.5rem; }
+.indir p { margin: .7rem 0 1.4rem; color: var(--mist); max-width: 32rem; }
+.indir :focus-visible { outline-color: var(--amber); }
+
+.home footer { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; align-items: center; padding: 1.25rem var(--side) 2rem; }
+.home footer a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+
+@media (min-width: 34rem) {
+  .ozellikler ul { grid-template-columns: 1fr 1fr; gap: 2.5rem 1.5rem; }
+}
+@media (min-width: 44rem) {
+  .home header { min-height: min(46rem, 92vh); }
+  .home .top { padding-block: 1.25rem 4.5rem; display: grid; grid-template-rows: auto 1fr; justify-items: start; }
+  .home .top > div { align-self: center; width: 52%; }
+  .home h1 { margin-top: 0; }
+  .home .kapak {
+    position: absolute; inset: 0 0 0 auto; width: 54%; height: 100%; max-height: none; margin: 0; aspect-ratio: auto; object-position: 50% 8%;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 34%); mask-image: linear-gradient(90deg, transparent, #000 34%);
+  }
+  .hafta { grid-template-columns: 1fr auto; align-items: center; gap: 3rem; padding-block: 2.75rem; }
+  .indir { background-size: 24rem; background-position: right max(1rem, (100% - 70rem) / 2) center; padding-block: 5rem; }
+}
+@media (min-width: 64rem) {
+  .ozellikler { padding-block: 4.5rem; }
+  .ozellikler ul { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* ---------- Haftalık saatler sayfası ---------- */
+.wrap { width: min(100% - 2rem, 52rem); margin-inline: auto; }
+header > .wrap { position: relative; z-index: 1; padding: 1rem 0 5rem; }
+header:has(> .wrap) { background: var(--night); }
+header:has(> .wrap)::after {
+  content: ""; position: absolute; right: -3.25rem; top: -3.25rem; width: 10rem; aspect-ratio: 1;
+  background: url("img/hilal.webp") center / contain no-repeat;
+}
+header > .wrap h1 { max-width: 13em; margin: 1.6rem 0 .8rem; }
+header > .wrap p { max-width: 36rem; }
+
+.calendar { position: relative; z-index: 1; margin-top: -3rem; padding: 1.1rem 1rem; background: var(--card); border: 1px solid var(--line); border-radius: 1.25rem; }
+label { display: block; font-weight: 650; }
+select {
+  display: block; width: 100%; min-height: 3rem; margin-top: .35rem; padding: .4rem .8rem;
+  border: 1px solid var(--soft); border-radius: .7rem; color: var(--ink); font: 600 1.0625rem/1.3 var(--sans); padding-right: 2.5rem;
+  -webkit-appearance: none; appearance: none;
+  background: linear-gradient(45deg, transparent 50%, currentColor 50%) right 1.35rem center / .4rem .4rem no-repeat,
+    linear-gradient(-45deg, transparent 50%, currentColor 50%) right .95rem center / .4rem .4rem no-repeat, var(--bg);
+}
+#status:not([hidden]) { margin-top: 1rem; }
+table { width: 100%; margin-top: .6rem; border-collapse: collapse; table-layout: fixed; }
+th:nth-child(-n + 2) { width: 34%; }
+caption { padding: .5rem 0; text-align: left; color: var(--soft); }
+th, td { padding: .75rem .5rem .75rem 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+th:last-child, td:last-child { padding-right: 0; }
+th { color: var(--soft); font-size: .875rem; font-weight: 600; line-height: 1.35; vertical-align: bottom; }
+tbody tr:last-child td { border-bottom: 0; }
+td { line-height: 1.4; }
+td:last-child { font-weight: 650; }
+time { display: block; font-size: .9375rem; color: var(--soft); white-space: nowrap; }
+time span { display: block; color: var(--ink); font: 700 1.3125rem/1.35 var(--serif); }
+tr.ongoing td { background: var(--live); color: var(--live-ink); }
+tr.ongoing time, tr.ongoing time span { color: inherit; }
+tr.ongoing td:first-child { box-shadow: -.5rem 0 var(--live); }
+tr.ongoing td:last-child { box-shadow: .5rem 0 var(--live); }
+.ongoing-label { display: block; font-size: .875rem; }
+.note { margin-top: .9rem; font-size: .9375rem; color: var(--soft); }
+
+.app { margin-top: 2rem; padding: 1.4rem 1rem 1.5rem; border-radius: 1.25rem; background: var(--band); }
+.app .links { --h: min(3rem, (100vw - 4rem - .6rem) / 7.2); margin-top: .9rem; }
+.app p { margin-top: .9rem; }
+.faq { margin-top: 2.75rem; }
+.faq h2 { margin-bottom: .6rem; }
+.faq article { padding: 1.1rem 0; border-top: 1px solid var(--line); }
+.faq h3 { font-size: 1.0625rem; line-height: 1.4; margin-bottom: .35rem; }
+.faq p { color: var(--soft); max-width: 42rem; }
+footer.wrap { padding: 1.4rem 0 2.25rem; border-top: 1px solid var(--line); }
+
+@media (min-width: 40rem) {
+  header > .wrap { padding-bottom: 6.5rem; }
+  header:has(> .wrap)::after { width: 23rem; right: max(-3rem, (100% - 74rem) / 2); top: -2rem; }
+  header > .wrap h1, header > .wrap p { max-width: 31rem; }
+  .calendar, .app { padding: 1.6rem 1.75rem; }
+  .filters { max-width: 18rem; }
+  td { vertical-align: baseline; }
+  time { font-size: 1rem; }
+  time span { display: inline; font-size: 1.5rem; }
+}
