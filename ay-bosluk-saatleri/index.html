@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ay Boşlukta Saatleri 2027: Bu Hafta İstanbul, Ankara, İzmir, Bursa</title>
-  <meta name="description" content="2027 Ay boşlukta saatleri, her hafta güncellenir. Bu haftanın dönemleri şehrine göre dakikasıyla. İstanbul, Ankara, İzmir ve Bursa için başlangıç, bitiş ve Ay'ın gireceği burç.">
+  <meta name="description" content="Ay bugün boşlukta mı? Bu haftanın Ay boşlukta saatleri İstanbul, Ankara, İzmir ve Bursa için dakikasıyla: başlangıç, bitiş ve Ay'ın gireceği burç. Her hafta güncellenir.">
   <link rel="canonical" href="https://ayboslukta.app/ay-bosluk-saatleri/">
   <meta property="og:site_name" content="Şehir Ajandası: Ay Boşlukta">
   <meta property="og:type" content="website">
@@ -12,6 +12,11 @@
   <meta property="og:title" content="Bu hafta Ay boşlukta saatleri">
   <meta property="og:description" content="İstanbul, Ankara, İzmir ve Bursa için önümüzdeki 7 günün başlangıç ve bitiş saatleri.">
   <meta property="og:url" content="https://ayboslukta.app/ay-bosluk-saatleri/">
+  <meta property="og:image" content="https://ayboslukta.app/assets/img/paylasim.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Gece Galata Kulesi ve hilal, Şehir Ajandası: Ay Boşlukta">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#0f1933">
   <link rel="icon" type="image/png" sizes="48x48" href="/assets/img/ikon-48.png">
   <link rel="apple-touch-icon" href="/assets/img/ikon-180.png">
@@ -112,13 +117,14 @@
           </select>
         </label>
       </div>
+      <p class="simdi" id="simdi" data-nosnippet hidden><b>Ay şu an boşlukta mı?</b> <span></span></p>
       <p id="status" role="status">Saatler yükleniyor…</p>
       <table hidden>
         <caption id="period-count" aria-live="polite"></caption>
         <thead><tr><th scope="col">Başlangıç</th><th scope="col">Bitiş</th><th scope="col">Ay'ın girdiği burç</th></tr></thead>
         <tbody id="periods"></tbody>
       </table>
-      <noscript>Şehre göre saatleri görmek için JavaScript’i aç.</noscript>
+      <noscript>Bu haftanın saatleri aşağıda şehir şehir yazıyor.</noscript>
       <p class="note" id="updated" hidden></p>
       <p class="note">Daha ileri tarihler, diğer iller ve dönem başladığında gelen bildirim için Şehir Ajandası: Ay Boşlukta uygulamasına bak.</p>
     </section>
@@ -130,6 +136,45 @@
       </div>
       <p>Bugün kartında Ay'ın şu an boşlukta olup olmadığını gör, dönemler için alarm kur.</p>
     </section>
+    <!-- hafta:basla (tools/sayfa.py yazar) -->
+    <section class="dort" aria-labelledby="dort-baslik">
+      <h2 id="dort-baslik">28 Aralık – 3 Ocak 2027: dört şehirde Ay boşlukta saatleri</h2>
+      <div class="ikili">
+        <div>
+        <h3>İstanbul</h3>
+        <ul>
+          <li><b>29 Aralık Salı</b> 13.55 – 30 Aralık Çarşamba 04.21, ardından Terazi</li>
+          <li><b>1 Ocak Cuma</b> 05.07 – 14.07, ardından Akrep</li>
+          <li><b>3 Ocak Pazar</b> 17.30 – 23.20, ardından Yay</li>
+        </ul>
+        </div>
+        <div>
+        <h3>Ankara</h3>
+        <ul>
+          <li><b>29 Aralık Salı</b> 13.54 – 30 Aralık Çarşamba 04.27, ardından Terazi</li>
+          <li><b>1 Ocak Cuma</b> 05.11 – 14.09, ardından Akrep</li>
+          <li><b>3 Ocak Pazar</b> 17.30 – 23.16, ardından Yay</li>
+        </ul>
+        </div>
+        <div>
+        <h3>İzmir</h3>
+        <ul>
+          <li><b>29 Aralık Salı</b> 14.00 – 30 Aralık Çarşamba 04.18, ardından Terazi</li>
+          <li><b>1 Ocak Cuma</b> 05.03 – 14.11, ardından Akrep</li>
+          <li><b>3 Ocak Pazar</b> 17.34 – 23.22, ardından Yay</li>
+        </ul>
+        </div>
+        <div>
+        <h3>Bursa</h3>
+        <ul>
+          <li><b>29 Aralık Salı</b> 13.56 – 30 Aralık Çarşamba 04.21, ardından Terazi</li>
+          <li><b>1 Ocak Cuma</b> 05.06 – 14.08, ardından Akrep</li>
+          <li><b>3 Ocak Pazar</b> 17.31 – 23.20, ardından Yay</li>
+        </ul>
+        </div>
+      </div>
+    </section>
+    <!-- hafta:bitir -->
     <section class="faq" aria-labelledby="faq-title">
       <h2 id="faq-title">Sık sorulan sorular</h2>
       <article>
@@ -175,6 +220,7 @@
     const turkeyDate = new Intl.DateTimeFormat('en-CA', {
       timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit'
     });
+    const inCity = {Istanbul: 'İstanbul’da', Ankara: 'Ankara’da', Izmir: 'İzmir’de', Bursa: 'Bursa’da'};
     const pending = 'Saatler yakında güncellenecek';
     let data;
 
@@ -204,6 +250,18 @@
       const periods = covered ? data.cities[city.value].filter(([start, end]) =>
         Date.parse(start) < limit && Date.parse(end) > startOfDay
       ) : [];
+
+      const nowBox = document.querySelector('#simdi');
+      const next = covered && data.cities[city.value].find(([, end]) => Date.parse(end) > now.getTime());
+      nowBox.hidden = !next;
+      if (next) {
+        const running = Date.parse(next[0]) <= now.getTime();
+        const stamp = next[running ? 1 : 0];
+        const when = label(stamp) + ', ' + stamp.slice(11, 16).replace(':', '.');
+        nowBox.querySelector('span').textContent = running
+          ? 'Evet, ' + inCity[city.value] + ' boşlukta. Bitiş: ' + when
+          : 'Hayır. ' + inCity[city.value] + ' sıradaki başlangıç: ' + when;
+      }
 
       rows.replaceChildren();
       table.hidden = !periods.length;

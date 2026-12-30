@@ -34,17 +34,24 @@ jobs:
             2) echo "low_coverage=true" >> "$GITHUB_OUTPUT" ;;
             *) exit "$status" ;;
           esac
+      - name: Saatleri sayfaya düz metin olarak yaz
+        run: python tools/sayfa.py
       - name: Veri değiştiyse yayımla
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add -- ay-bosluk-saatleri/data.json
+          git add -- ay-bosluk-saatleri sitemap.xml
           if ! git diff --cached --quiet; then
             git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Haftalık Ay boşlukta saatlerini güncelle'
             git push origin "HEAD:$GITHUB_REF"
           fi
           # Also retry the request if a previous push succeeded but the API call failed.
           gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      - name: Arama motorlarına haber ver
+        continue-on-error: true
+        run: |
+          sleep 120
+          curl -sS -m 30 -w '%{http_code}\n' "https://api.indexnow.org/indexnow?url=https://ayboslukta.app/ay-bosluk-saatleri/&key=33d322804d01f4b28469dc3948323666"
       - name: Veri azaldıysa çalışmayı hatalı işaretle
         if: steps.generate.outputs.low_coverage == 'true'
         run: |

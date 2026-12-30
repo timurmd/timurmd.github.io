@@ -177,6 +177,11 @@ tr.ongoing time, tr.ongoing time span { color: inherit; }
 tr.ongoing td:first-child { box-shadow: -.5rem 0 var(--live); }
 tr.ongoing td:last-child { box-shadow: .5rem 0 var(--live); }
 .ongoing-label { display: block; font-size: .875rem; }
+.simdi { margin-top: 1rem; }
+.simdi b { font-family: var(--serif); }
+.dort { margin-top: 2.5rem; }
+.dort .ikili ul { margin-top: .4rem; }
+.dort li b { color: var(--ink); }
 .note { margin-top: .9rem; font-size: .9375rem; color: var(--soft); }
 
 .app { margin-top: 2rem; padding: 1.4rem 1rem 1.5rem; border-radius: 1.25rem; background: var(--band); }
@@ -197,7 +202,7 @@ tr.ongoing td:last-child { box-shadow: .5rem 0 var(--live); }
 .adimlar li:not(:last-child)::after { content: ""; position: absolute; left: calc(.4rem - 1px); top: 1.5rem; bottom: -.2rem; border-left: 2px dotted var(--accent); }
 .adimlar b { font: 700 1.3125rem/1.35 var(--serif); }
 .adimlar span { color: var(--soft); }
-.calendar .note + p { margin-top: .9rem; font-weight: 650; }
+.calendar .note + p:not(.note) { margin-top: .9rem; font-weight: 650; }
 .ikili { display: grid; gap: 1rem; margin-top: 1rem; }
 .ikili > div { padding: 1.1rem 1.1rem 1.2rem; border-radius: 1rem; background: var(--card); border: 1px solid var(--line); }
 .ikili ul { margin: 0; padding-left: 1.15rem; color: var(--soft); }
